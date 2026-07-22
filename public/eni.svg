@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    /* Continuous subtle glow pulse on the background */
+    .bg {
+      fill: #0f172a;
+      transition: fill 0.3s ease;
+    }
+
+    /* Draw-in animation for the main 'E' frame */
+    .e-frame {
+      stroke: #38bdf8;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+      animation: drawFrame 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    /* Pulsing terminal cursor bar in the middle */
+    .e-cursor {
+      stroke: #f8fafc;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      animation: blinkCursor 1.2s infinite ease-in-out 1.2s;
+    }
+
+    @keyframes drawFrame {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.25;
+      }
+    }
+  </style>
+
+  <!-- Background Card -->
+  <rect class="bg" width="32" height="32" rx="8"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="#1e293b"/>
+
+  <!-- Outer 'E' Spine & Caps (Draws on page load) -->
+  <path class="e-frame" d="M 21 9 H 11 V 23 H 21"/>
+
+  <!-- Middle Bar / Terminal Cursor (Blinks continuously) -->
+  <line class="e-cursor" x1="11" y1="16" x2="18" y2="16"/>
+</svg>
