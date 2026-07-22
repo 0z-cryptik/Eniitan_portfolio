@@ -71,7 +71,7 @@ function App() {
 
   return (
     <main className="bg-black text-white h-screen overflow-y-scroll">
-      <div className="w-3/4 mx-auto pt-12">
+      <div className="md:w-3/4 w-[90%] mx-auto pt-12">
         <header className="pb-6 border-b border-slate-900 space-y-6">
           {/* Name / Heading */}
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-100 font-sans">
@@ -82,7 +82,7 @@ function App() {
           <p className="text-xs sm:text-sm md:text-base text-slate-400 leading-relaxed whitespace-pre-line font-sans wrap-break-words max-w-4xl">
             {profile?.about_me}
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center md:gap-3 gap-2">
             <Email email={profile.email} />
             <Github github={profile.github_url} />
             <LinkedIn linkedIn={profile.linkedin_url} />

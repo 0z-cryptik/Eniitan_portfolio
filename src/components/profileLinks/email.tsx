@@ -1,6 +1,6 @@
 export function Email({ email }: { email: string }) {
   return (
-    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900/60 border border-slate-800 hover:border-slate-700 rounded-lg text-xs transition-colors">
+    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900/60 border border-slate-800 hover:border-slate-700 rounded-lg sm:text-xs text-[8px] transition-colors">
       <svg
         className="w-3.5 h-3.5 text-slate-400 shrink-0"
         fill="none"
