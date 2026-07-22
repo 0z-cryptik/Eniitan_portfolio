@@ -25,4 +25,4 @@ interface ProjectData {
   skills: Skills[];
 }
 
-export type { ProfileData, ProjectData };
+export type { ProfileData, ProjectData, Skills };
