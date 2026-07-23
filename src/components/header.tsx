@@ -16,10 +16,12 @@ export function Header({ profile }: { profile: ProfileData }) {
       </p>
 
       <div className="mt-4 flex flex-wrap items-center md:gap-3 gap-2">
-        <Email email={profile?.email} />
-        <Github github={profile?.github_url} />
-        <LinkedIn linkedIn={profile?.linkedin_url} />
-        {profile.twitter_url && <Twitter twitter={profile?.twitter_url} />}
+        {profile?.email && <Email email={profile.email} />}
+        {profile?.github_url && <Github github={profile.github_url} />}
+        {profile?.linkedin_url && (
+          <LinkedIn linkedIn={profile.linkedin_url} />
+        )}
+        {profile?.twitter_url && <Twitter twitter={profile.twitter_url} />}
       </div>
     </header>
   );
