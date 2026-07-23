@@ -45,6 +45,10 @@ function App() {
     return <ErrorPage error={error} />;
   }
 
+  if (!profile) {
+    return <ErrorPage error="Profile data is missing." />;
+  }
+
   if (loading) {
     return <Loader />;
   }
@@ -54,7 +58,7 @@ function App() {
       <div className="md:w-3/4 w-[90%] mx-auto pt-12">
         <Header profile={profile} />
         <div className=" border-b border-slate-900 pb-6">
-          <MySkills skills={profile.skills} />
+          <MySkills skills={profile?.skills} />
         </div>
         <div className="mt-6">
           <div className="flex items-baseline gap-2.5 mb-6">
@@ -62,7 +66,7 @@ function App() {
               Projects
             </h2>
             <span className="text-xs sm:text-sm font-mono text-slate-500 font-normal">
-              ({projects.length})
+              ({projects?.length})
             </span>
           </div>
           <ProjectList projects={projects} />
