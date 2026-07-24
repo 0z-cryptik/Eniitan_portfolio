@@ -45,12 +45,12 @@ function App() {
     return <ErrorPage error={error} />;
   }
 
-  if (!profile) {
-    return <ErrorPage error="Profile data is missing." />;
-  }
-
   if (loading) {
     return <Loader />;
+  }
+
+  if (!loading && !profile) {
+    return <ErrorPage error="Profile data is missing." />;
   }
 
   return (
