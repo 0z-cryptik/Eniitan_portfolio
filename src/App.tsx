@@ -29,6 +29,10 @@ function App() {
         const profileData: ProfileData = await profileRes.json();
         const projectsData: ProjectData[] = await projectsRes.json();
 
+        if (!profileData) {
+          throw new Error("Profile data is missing from server response.");
+        }
+
         setProfile(profileData);
         setProjects(projectsData);
       } catch (err: any) {
@@ -41,16 +45,12 @@ function App() {
     fetchDetails();
   }, []);
 
-  if (error) {
-    return <ErrorPage error={error} />;
-  }
-
   if (loading) {
     return <Loader />;
   }
 
-  if (!loading && !profile) {
-    return <ErrorPage error="Profile data is missing." />;
+  if (error || !profile) {
+    return <ErrorPage error={error || "Profile data is missing."} />;
   }
 
   return (
