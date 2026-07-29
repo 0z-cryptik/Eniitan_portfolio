@@ -33,8 +33,10 @@ function App() {
           throw new Error("Profile data is missing from server response.");
         }
 
+        const filteredProjectData = projectsData.filter((project) => project.show_on_cv)
+
         setProfile(profileData);
-        setProjects(projectsData);
+        setProjects(filteredProjectData);
       } catch (err: any) {
         console.error("Data loading error:", err);
         setError(err.message || "Failed to sync with API database.");
