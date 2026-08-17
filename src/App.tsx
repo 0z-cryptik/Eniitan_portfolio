@@ -5,6 +5,7 @@ import { ProjectList } from "./components/projects/projects";
 import { ErrorPage } from "./components/error";
 import { Loader } from "./components/loader";
 import { Header } from "./components/header";
+import { isolateFetchError } from "./helperFuncs/isolateFetchError";
 
 function App() {
   const [profile, setProfile] = useState<ProfileData | null>(null);
@@ -39,7 +40,7 @@ function App() {
         setProjects(filteredProjectData);
       } catch (err: any) {
         console.error("Data loading error:", err);
-        setError(err.message || "Failed to sync with API database.");
+        setError(isolateFetchError(err));
       } finally {
         setLoading(false);
       }
